@@ -11,14 +11,16 @@ def define_visitor(f, base_name, types):
         f.write("\t\tpass\n")
 
 
-def define_ast(output_dir: str, base_name: str, types: list[str]):
+def define_ast(output_dir: str, base_name: str, types: list[str], extra_imports: list[str] = None):
     path = Path(output_dir) / (base_name.lower() + ".py")
     f = open(path, "w")
     f.write("from abc import ABC, abstractmethod\n")
     f.write("from dataclasses import dataclass\n")
     f.write("from tokens import Token\n")
     f.write("from typing import Any\n")
-
+    if extra_imports:
+        for imp in extra_imports:
+            f.write(f"{imp}\n")
 
     f.write("@dataclass\n")
     f.write(f"class {base_name}(ABC):\n")
@@ -53,7 +55,7 @@ def main():
         "Assignment | name:       Token,  expr:     Expr",
         "Call       | callee:     Expr,  leftParen: Token, argument: Expr",
     ])
-    define_ast(path, "Stmt", [
+    define_ast(path, "Stmt", extra_imports=["from expr import Expr"], types=[
         "ExprStmt | expr: Expr",
         "Var      | name: Token, initializer: Expr",
         "Const    | name: Token, initializer: Expr"
