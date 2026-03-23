@@ -4,7 +4,15 @@ This is a reimplementation of https://github.com/JuanpiCasti/flex-bison-calculat
 
 ## Quickstart
 
-Run the interactive REPL:
+First, generate the AST classes:
+
+```bash
+python generate_ast.py .
+# or
+uv run generate_ast.py .
+```
+
+Then run the interactive REPL:
 
 ```bash
 python main.py
