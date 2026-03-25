@@ -28,6 +28,43 @@ python main.py <file>
 uv run main.py <file>
 ```
 
+## Language Features
+
+### Arithmetic
+```
+> 2 + 3 * 4
+14
+> (2 + 3) * 4
+20
+> 2 ^ 10
+1024
+> -5 + 3
+-2
+```
+
+### Variables and constants
+```
+> var x = 10
+> x + 5
+15
+> x *= 2
+> x
+20
+> const pi = 3.14159
+> pi
+3.14159
+```
+
+### Built-in functions
+```
+> sqrt(16)
+4
+> sin(0)
+0
+> log(1)
+0
+```
+
 ## BNF Grammar
 
 The subscript `opt` denotes optional elements.
