@@ -47,6 +47,10 @@ class Interpreter(ExprVisitor, StmtVisitor):
             Token(TokenType.IDENTIFIER, "atan", None, None),
             Function(math.atan)
         )
+        self.env.define_function(
+            Token(TokenType.IDENTIFIER, "sqrt", None, None),
+            Function(math.sqrt)
+        )
         self.env.declare_const(
             Token(TokenType.IDENTIFIER, "pi", math.pi, None),
             math.pi
